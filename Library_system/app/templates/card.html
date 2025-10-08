@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Library Card Details</h2>
+<ul>
+    <li><strong>Card Number:</strong> {{ card.card_number }}</li>
+    <li><strong>Name:</strong> {{ card.name }}</li>
+    <li><strong>Branch:</strong> {{ card.branch }}</li>
+    <li><strong>Year of Graduation:</strong> {{ card.year_of_graduation }}</li>
+    <li><strong>Valid Upto:</strong> {{ card.valid_upto.strftime('%Y-%m-%d') }}</li>
+</ul>
+<a href="{{ url_for('main.cards') }}">Back to list</a>
+{% endblock %}

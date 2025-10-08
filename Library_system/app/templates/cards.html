@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Library Cards</h2>
+<table>
+    <tr>
+        <th>Card #</th>
+        <th>Name</th>
+        <th>Branch</th>
+        <th>Grad. Year</th>
+        <th>Valid Upto</th>
+    </tr>
+    {% for card in cards %}
+    <tr>
+        <td><a href="{{ url_for('main.view_card', card_id=card.id) }}">{{ card.card_number }}</a></td>
+        <td>{{ card.name }}</td>
+        <td>{{ card.branch }}</td>
+        <td>{{ card.year_of_graduation }}</td>
+        <td>{{ card.valid_upto.strftime('%Y-%m-%d') }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5">No cards registered.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

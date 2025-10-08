@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Create a New Library Card</h2>
+<form method="POST" action="{{ url_for('main.add_card') }}">
+    {{ form.hidden_tag() }}
+    <p>
+        {{ form.name.label }}<br>
+        {{ form.name(size=40) }}<br>
+        {% for error in form.name.errors %}
+            <span class="error">{{ error }}</span>
+        {% endfor %}
+    </p>
+    <p>
+        {{ form.branch.label }}<br>
+        {{ form.branch(size=40) }}<br>
+        {% for error in form.branch.errors %}
+            <span class="error">{{ error }}</span>
+        {% endfor %}
+    </p>
+    <p>
+        {{ form.year_of_graduation.label }}<br>
+        {{ form.year_of_graduation() }}<br>
+        {% for error in form.year_of_graduation.errors %}
+            <span class="error">{{ error }}</span>
+        {% endfor %}
+    </p>
+    <p>
+        {{ form.valid_upto.label }}<br>
+        {{ form.valid_upto() }}<br>
+        {% for error in form.valid_upto.errors %}
+            <span class="error">{{ error }}</span>
+        {% endfor %}
+    </p>
+    <p>
+        {{ form.card_number.label }}<br>
+        {{ form.card_number(size=20) }}<br>
+        {% for error in form.card_number.errors %}
+            <span class="error">{{ error }}</span>
+        {% endfor %}
+    </p>
+    <p>{{ form.submit() }}</p>
+</form>
+{% endblock %}

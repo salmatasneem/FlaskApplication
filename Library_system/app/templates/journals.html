@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Foreign Journals</h2>
+<ul>
+    {% for journal in journals %}
+        <li><strong>{{ journal.title }}</strong> – Issue: {{ journal.issue }}</li>
+    {% else %}
+        <li>No journals available.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
